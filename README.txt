@@ -1,11 +1,11 @@
 === Sokol: Smart WooCommerce Search ===
 Contributors: yummy-wp
 Tags: search, ajax search, product search, search by sku, woocommerce search
-Stable tag: 3.0.14
+Stable tag: 3.0.15
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Requires at least: 5.9
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.0
 
 Boost WooCommerce sales with instant Ajax product search — live suggestions, fullscreen popup, SKU search, and GA4 analytics, all in one plugin.
@@ -68,7 +68,6 @@ Discover all PRO features with a **14-day free trial** — no risk, cancel anyti
 * Ultimate WooCommerce Brands plugin compatibility
 * Automatic plugin updates
 * More customization and styling settings
-* SKU search/ EAN search
 
 Have questions? [Contact us](https://www.wpsmartsearch.com/contact/).
 
@@ -118,9 +117,14 @@ Yes — you can try all PRO features free for 14 days. Start your trial from the
 
 == Changelog ==
 
+= 3.0.15 =
+* Security: Fixed an SQL injection issue in fallback search sorting. Thanks to Jeremy Lim of Assurity Trusted Solutions for reporting it.
+* Checked: WooCommerce 11.3 compatibility
+* Checked: WordPress 7.2 compatibility
+
 = 3.0.14 =
 * Updated: Freemius SDK
-* Checked: WooCommerce 7.2 compatibility
+* Checked: WooCommerce 11.2 compatibility
 
 = 3.0.13 =
 * Updated: product indexing functionality

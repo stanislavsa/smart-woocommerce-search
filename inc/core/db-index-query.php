@@ -164,14 +164,8 @@ function get_posts( $args = [] ) {
 		$where_parts['AND'][] = '(' . implode( ' OR ', $where_parts['OR'] ) . ')';
 	}
 
-	$orderby = $args['orderby'];
-	if ( ! in_array( $orderby, [ 'post_title', 'post_date', 'post_modified', 'relevance' ], true ) ) {
-		$orderby = 'relevance';
-	}
-	$order = strtoupper( $args['order'] );
-	if ( ! in_array( $order, [ 'ASC', 'DESC' ], true ) ) {
-		$order = 'DESC';
-	}
+	$orderby = ysws_normalize_order_by( $args['orderby'] );
+	$order = ysws_normalize_order( $args['order'] );
 
 	// relevance
 	foreach ( $args['search_in']['fields'] as $field => $relevance ) {

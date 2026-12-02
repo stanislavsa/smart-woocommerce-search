@@ -95,13 +95,18 @@ class Ysm_Widget_Manager {
             exit;
         }
         self::$widgets = $settings;
-        // save custom widget
+
+        // Save widget settings.
         if ( filter_input( INPUT_POST, 'save', FILTER_SANITIZE_FULL_SPECIAL_CHARS ) ) {
             $wpnonce = filter_input( INPUT_POST, '_wpnonce', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
-            if ( !empty( $wpnonce ) && wp_verify_nonce( $wpnonce, self::$wp_option ) ) {
+            if ( !empty( $wpnonce ) && wp_verify_nonce( $wpnonce, self::get_save_nonce_action() ) ) {
                 self::save();
             }
         }
+    }
+
+    public static function get_save_nonce_action() {
+        return 'sws_save_widget_' . get_current_blog_id() . '_' . self::$mode . '_' . self::$widget_id;
     }
 
     /**
@@ -286,13 +291,26 @@ class Ysm_Widget_Manager {
      * Save widget settings
      */
     protected static function save() {
+        if ( ! current_user_can( 'manage_options' ) ) {
+            return;
+        }
+
         if ( in_array( self::$mode, array('custom-edit', 'custom-new'), true ) ) {
             $name = filter_input( INPUT_POST, 'name', FILTER_SANITIZE_FULL_SPECIAL_CHARS );
             $settings = self::$widgets;
             $old_settings = $settings;
+            $widget_settings = ! empty( $_POST['settings'] ) ? (array) $_POST['settings'] : array();
+
+            if ( isset( $widget_settings['order_by'] ) ) {
+                $widget_settings['order_by'] = array( ysws_normalize_order_by( $widget_settings['order_by'][0] ?? null ) );
+            }
+            if ( isset( $widget_settings['order'] ) ) {
+                $widget_settings['order'] = array( ysws_normalize_order( $widget_settings['order'][0] ?? null ) );
+            }
+
             if ( ysm_get_default_widgets_names( self::$widget_id ) ) {
                 $settings[self::$widget_id] = array(
-                    'settings' => ( !empty( $_POST['settings'] ) ? (array) $_POST['settings'] : array() ),
+                    'settings' => $widget_settings,
                 );
             } else {
                 if ( !self::$widget_id ) {
@@ -300,7 +318,7 @@ class Ysm_Widget_Manager {
                 }
                 $settings[self::$widget_id] = array(
                     'name'     => ( !empty( $name ) ? sanitize_text_field( $name ) : '' ),
-                    'settings' => ( !empty( $_POST['settings'] ) ? (array) $_POST['settings'] : array() ),
+                    'settings' => $widget_settings,
                 );
             }
             self::$widgets = $settings;

@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Sokol: Smart WooCommerce Search 3.0.14\n"
+"Project-Id-Version: Sokol: Smart WooCommerce Search 3.0.15\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/smart-woocommerce-search\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-21T10:11:23+00:00\n"
+"POT-Creation-Date: 2026-12-08T09:55:08+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.11.0\n"
 "X-Domain: smart-woocommerce-search\n"
@@ -75,7 +75,7 @@ msgid "Stop Words"
 msgstr ""
 
 #: inc/admin/admin.php:144
-#: templates/admin-page-form.php:58
+#: templates/admin-page-form.php:57
 msgid "Settings"
 msgstr ""
 
@@ -199,17 +199,17 @@ msgstr ""
 msgid "Select Widget:"
 msgstr ""
 
-#: inc/custom/class-ysm-widget-manager.php:321
+#: inc/custom/class-ysm-widget-manager.php:339
 msgid "Your changes have been saved."
 msgstr ""
 
-#: inc/custom/class-ysm-widget-manager.php:430
-#: inc/custom/class-ysm-widget-manager.php:432
+#: inc/custom/class-ysm-widget-manager.php:448
+#: inc/custom/class-ysm-widget-manager.php:450
 msgctxt "submit button"
 msgid "Search"
 msgstr ""
 
-#: inc/custom/class-ysm-widget-manager.php:542
+#: inc/custom/class-ysm-widget-manager.php:560
 msgid "Search widget"
 msgstr ""
 
@@ -513,12 +513,12 @@ msgstr ""
 msgid "Styling"
 msgstr ""
 
-#: templates/admin-page-form.php:39
-#: templates/admin-page-form.php:104
+#: templates/admin-page-form.php:40
+#: templates/admin-page-form.php:103
 msgid "Save"
 msgstr ""
 
-#: templates/admin-page-form.php:49
+#: templates/admin-page-form.php:48
 msgid "Enter title"
 msgstr ""
 

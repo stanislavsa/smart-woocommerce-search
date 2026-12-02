@@ -114,10 +114,7 @@ class Ysm_DB {
      * @param $relevance
      */
     public static function set_relevance( $relevance ) {
-        $order_by = 'relevance';
-        if ( ysws_get_var( 'order_by' ) ) {
-            $order_by = ysws_get_var( 'order_by' );
-        }
+        $order_by = ysws_normalize_order_by( ysws_get_var( 'order_by' ) );
         if ( 'relevance' === $order_by && $relevance ) {
             if ( isset( $relevance['post_title'] ) && ysws_get_var( 'field_title' ) ) {
                 self::$relevance['post_title'] = $relevance['post_title'];
@@ -291,14 +288,9 @@ class Ysm_DB {
      * @return string
      */
     public static function filter_posts_orderby( $orderby ) {
-        $order_by = 'relevance';
-        $order = 'DESC';
-        if ( ysws_get_var( 'order_by' ) ) {
-            $order_by = ysws_get_var( 'order_by' );
-        }
-        if ( ysws_get_var( 'order' ) ) {
-            $order = ysws_get_var( 'order' );
-        }
+        $order_by = ysws_normalize_order_by( ysws_get_var( 'order_by' ) );
+        $order = ysws_normalize_order( ysws_get_var( 'order' ) );
+
         if ( !self::$relevance && 'relevance' === $order_by ) {
             $order_by = 'post_title';
             $order = 'ASC';

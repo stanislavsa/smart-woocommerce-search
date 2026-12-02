@@ -120,16 +120,11 @@ class Ysm_Search {
         } else {
             $settings['product_variation_visibility'] = 'all';
         }
-        if ( !empty( $settings['order_by'] ) && is_array( $settings['order_by'] ) ) {
-            $settings['order_by'] = $settings['order_by'][0];
-        } else {
-            $settings['order_by'] = '';
-        }
-        if ( !empty( $settings['order'] ) && is_array( $settings['order'] ) ) {
-            $settings['order'] = $settings['order'][0];
-        } else {
-            $settings['order'] = '';
-        }
+        $order_by = is_array( $settings['order_by'] ?? null ) ? ( $settings['order_by'][0] ?? null ) : null;
+        $order = is_array( $settings['order'] ?? null ) ? ( $settings['order'][0] ?? null ) : null;
+        $settings['order_by'] = ysws_normalize_order_by( $order_by );
+        $settings['order'] = ysws_normalize_order( $order );
+
         $settings['post_types'] = array();
         if ( 'product' === $widget_id ) {
             $settings['post_types']['product'] = 'product';
@@ -370,14 +365,9 @@ class Ysm_Search {
         }
         if ( 'ready' === \YSWS\Core\DB_Index\get_index_status() ) {
             $relevance = [];
-            $order_by = 'relevance';
-            $order = 'DESC';
-            if ( ysws_get_var( 'order_by' ) ) {
-                $order_by = ysws_get_var( 'order_by' );
-            }
-            if ( ysws_get_var( 'order' ) ) {
-                $order = ysws_get_var( 'order' );
-            }
+	        $order_by = ysws_normalize_order_by( ysws_get_var( 'order_by' ) );
+	        $order = ysws_normalize_order( ysws_get_var( 'order' ) );
+
             $args = [
                 'search_terms' => self::get_search_terms(),
                 'max_count'    => $posts_count,

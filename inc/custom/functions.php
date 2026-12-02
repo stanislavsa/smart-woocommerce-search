@@ -532,6 +532,15 @@ function ysws_set_var($name, $value) {
 	\Ysm_Search::set_var($name, $value);
 }
 
+function ysws_normalize_order_by( $value ) {
+	return in_array( $value, [ 'post_title', 'post_date', 'post_modified', 'relevance' ], true ) ? $value : 'relevance';
+}
+
+function ysws_normalize_order( $value ) {
+	$order = is_string( $value ) ? strtoupper( $value ) : '';
+	return in_array( $order, [ 'ASC', 'DESC' ], true ) ? $order : 'DESC';
+}
+
 function ysws_strip_punctuation( $string ) {
 	$replace_map = [
 		'&amp;' => '&',
